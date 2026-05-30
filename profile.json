@@ -1,0 +1,88 @@
+{
+  "decision_card_profile_version": "0.3",
+  "profile_id": "financial-customer-data-vault-contract-v0.1",
+  "title": "Financial Customer Data Vault Contract Profile (FinTech)",
+  "purpose": "Profile of the AI Procurement Decision Card v0.3 vault-contract surface, scoped to financial-customer + applicant + small-business-borrower data categories. Names what tokenized / redacted / pseudonymized / cleartext access an AI financial-services tool may have to which financial-data category, under which consent_basis, with what retention envelope, and aligned to GLBA + FCRA + ECOA + CFPB Section 1033 + BSA/AML + state-banking-regulator expectations.",
+  "applies_to": [
+    "state-chartered-bank",
+    "national-bank",
+    "state-credit-union",
+    "federal-credit-union",
+    "consumer-finance-company",
+    "neobank-via-sponsor-bank",
+    "money-transmitter",
+    "earned-wage-access-provider",
+    "buy-now-pay-later-provider",
+    "fintech-bsa-program",
+    "ai-vendor"
+  ],
+  "data_category_taxonomy": [
+    {"code": "customer-identity-core",         "description": "Name, SSN, EIN, DOB, contact info, address",                                                                       "default_protection_level": "tokenized-or-pseudonymized"},
+    {"code": "account-data",                    "description": "Account number, routing number, balance, account-type, opening date",                                                "default_protection_level": "tokenized"},
+    {"code": "transaction-history",             "description": "Transaction records (debit, credit, ACH, wire, card, P2P)",                                                          "default_protection_level": "tokenized-with-aggregate-cleartext"},
+    {"code": "credit-bureau-tradeline",         "description": "FCRA-regulated credit-bureau tradeline data",                                                                        "default_protection_level": "tokenized-with-band-cleartext"},
+    {"code": "credit-bureau-inquiry",            "description": "FCRA-regulated credit-bureau inquiry history",                                                                       "default_protection_level": "tokenized"},
+    {"code": "alternative-data-cashflow",        "description": "Alternative-data cashflow signals (Plaid, MX, Yodlee feeds)",                                                        "default_protection_level": "tokenized-with-aggregate-cleartext"},
+    {"code": "alternative-data-bnpl-history",    "description": "BNPL history (Klarna, Afterpay, Affirm aggregated)",                                                                  "default_protection_level": "tokenized-with-summary-stats-cleartext"},
+    {"code": "alternative-data-utility-rent",    "description": "Utility + rent payment history (UltraFICO, ExperianBoost, eRent inputs)",                                            "default_protection_level": "tokenized-with-summary-stats-cleartext"},
+    {"code": "kyc-id-document",                  "description": "KYC ID document (driver license, passport)",                                                                          "default_protection_level": "tokenized-with-redacted-image-only"},
+    {"code": "kyc-proof-of-address",             "description": "Proof of address (utility bill, lease)",                                                                              "default_protection_level": "tokenized-with-redacted-image-only"},
+    {"code": "device-fingerprint",                "description": "Device fingerprint for fraud + KYC + behavioral biometrics",                                                          "default_protection_level": "tokenized"},
+    {"code": "ip-geolocation",                    "description": "IP address + derived geo",                                                                                            "default_protection_level": "tokenized-with-aggregate-cleartext"},
+    {"code": "telephony-metadata",                "description": "Phone-based fraud-detection metadata (TMobile/T-Connect, Vesta signals)",                                            "default_protection_level": "tokenized"},
+    {"code": "aml-screening-list-result",         "description": "Sanctions / PEP / OFAC screening list match result",                                                                 "default_protection_level": "cleartext-but-flagged"},
+    {"code": "robo-investor-profile",              "description": "Robo-advisor investor profile + risk-tolerance questionnaire responses",                                            "default_protection_level": "tokenized"},
+    {"code": "section-1071-demographic-data",      "description": "Section 1071 small business minority/women/LGBTQI-owned status",                                                    "default_protection_level": "tokenized-and-not-as-model-input-by-default", "notes": "CFPB Section 1071 firewall: this data MUST be separated from the underlying credit-decision pipeline. Default = NOT a model input. Used only for downstream LAR submission + bias coverage."},
+    {"code": "protected-class-self-id-data",        "description": "Race, ethnicity, sex, marital status, age, public-assistance receipt (ECOA Reg B-protected classes)",              "default_protection_level": "tokenized-and-not-as-model-input-by-default", "notes": "ECOA 12 CFR Sec.1002.5(b) prohibits requesting most protected-class data in non-mortgage consumer credit applications. Default = NOT a model input."}
+  ],
+  "consent_basis_taxonomy": [
+    {"code": "consumer-credit-application-signed",                "description": "Consumer credit application signature (express consent to use submitted data for credit decision)"},
+    {"code": "deposit-account-application-signed",                  "description": "Deposit account application signature"},
+    {"code": "payment-authorization-explicit",                       "description": "Payment authorization express consent"},
+    {"code": "glba-financial-privacy-notice-compliant",             "description": "GLBA initial + annual privacy notice with opt-out where applicable"},
+    {"code": "fcra-permissible-purpose-credit-transaction-initiated","description": "FCRA Sec.604 permissible purpose: credit transaction initiated by consumer"},
+    {"code": "fcra-permissible-purpose-review-of-account",          "description": "FCRA Sec.604 permissible purpose: review of an existing account"},
+    {"code": "section-1071-required-collection",                     "description": "CFPB Section 1071 required collection (firewall applies)"},
+    {"code": "section-1033-authorized-third-party-access",           "description": "CFPB Section 1033 consumer-authorized third-party access"},
+    {"code": "bsa-aml-required-collection",                          "description": "BSA/AML required collection (Patriot Act KYC)"},
+    {"code": "judicial-order-or-subpoena",                           "description": "Compelled disclosure"}
+  ],
+  "protection_level_definitions": {
+    "cleartext":                                "Raw value reaches the AI tool as-is",
+    "cleartext-but-flagged":                   "Cleartext but flagged for special handling (OFAC match)",
+    "tokenized":                                "Stable token replaces raw value",
+    "tokenized-with-band-cleartext":            "Tokenized + coarse band (credit score 700-749) reaches model",
+    "tokenized-with-summary-stats-cleartext":   "Tokenized + summary stats (count of trades, recency, total amount band) reach model",
+    "tokenized-with-aggregate-cleartext":       "Tokenized + aggregate features (avg daily balance, transaction velocity) reach model",
+    "tokenized-with-redacted-image-only":        "Tokenized + redacted image with PII regions blurred reaches model",
+    "pseudonymized":                            "Synthetic identifiers",
+    "tokenized-or-pseudonymized":               "Institution chooses, documented in Decision Card",
+    "tokenized-and-not-as-model-input-by-default": "Tokenized for storage; default policy = NOT made available as a model input"
+  },
+  "retention_envelope_required_fields": [
+    "max_retention_window",
+    "deletion_trigger",
+    "right-to-be-forgotten-pathway",
+    "regulator-record-retention-floor",
+    "litigation-hold-trumps-deletion-trigger",
+    "section-1033-data-portability-window"
+  ],
+  "vendor_due_diligence_required_artifacts": [
+    "vendor-soc2-type2",
+    "vendor-contract-with-audit-rights",
+    "vendor-mrm-validation-attestation",
+    "vendor-glba-safeguards-attestation",
+    "vendor-data-residency-attestation",
+    "vendor-subprocessor-list-with-notice-window",
+    "vendor-section-1033-readiness-attestation",
+    "vendor-occ-frb-fdic-supervisory-readiness-attestation"
+  ],
+  "audit_stream_emission_conventions": {
+    "decision_card_published_event_kind": "financial_data_vault.decision_card_published",
+    "vault_contract_amended_event_kind":  "financial_data_vault.vault_contract_amended"
+  },
+  "signature": {
+    "required": true,
+    "algorithm": "ed25519"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "decision_card_version": "0.3",
+  "decision_id": "MERIDIAN-DEC-2026-FINTECH-0033",
+  "issued_at": "2026-08-01T15:00:00Z",
+  "buyer": {
+    "name": "Meridian Financial",
+    "url": "https://meridianfinancial.example/",
+    "institution_designation": "state-chartered-bank-fdic-insured-multi-state",
+    "buyer_role": "general-counsel-+-chief-risk-officer-+-chief-compliance-officer"
+  },
+  "subject": {
+    "ai_system": "VendorF CreditMind v4.x",
+    "vendor": "VendorF FinanceDecisions, Inc.",
+    "ai_tool_card_url": "https://vendorf.example/.well-known/ai-tool-cards/creditmind-4.x.json",
+    "intended_use": "AI-assisted consumer-credit-card underwriting recommendation"
+  },
+  "decision": {
+    "status": "approved-with-conditions",
+    "decision_date": "2026-08-01"
+  },
+  "vault_contract": {
+    "profile": "financial-customer-data-vault-contract-v0.1",
+    "data_category_access": [
+      {"category": "customer-identity-core",         "protection_level": "tokenized",                                "consent_basis": "consumer-credit-application-signed",                "retention_envelope": {"max_retention_window": "P760D", "deletion_trigger": "application-decision-plus-25mo-OR-customer-deletion-request", "right-to-be-forgotten-pathway": "https://meridianfinancial.example/.well-known/right-to-be-forgotten/", "regulator-record-retention-floor": "ECOA 12 CFR 1002.12 25-month minimum", "litigation-hold-trumps-deletion-trigger": true, "section-1033-data-portability-window": "P30D"}},
+      {"category": "account-data",                    "protection_level": "tokenized",                                "consent_basis": "consumer-credit-application-signed",                "retention_envelope": {"max_retention_window": "P760D", "deletion_trigger": "application-decision-plus-25mo", "right-to-be-forgotten-pathway": "https://meridianfinancial.example/.well-known/right-to-be-forgotten/", "regulator-record-retention-floor": "ECOA 12 CFR 1002.12", "litigation-hold-trumps-deletion-trigger": true, "section-1033-data-portability-window": "P30D"}},
+      {"category": "credit-bureau-tradeline",         "protection_level": "tokenized-with-band-cleartext",            "consent_basis": "fcra-permissible-purpose-credit-transaction-initiated","retention_envelope": {"max_retention_window": "P760D", "deletion_trigger": "application-decision-plus-25mo", "right-to-be-forgotten-pathway": "FCRA-dispute-pathway",          "regulator-record-retention-floor": "FCRA Reg V 12 CFR 1022 + ECOA 12 CFR 1002.12", "litigation-hold-trumps-deletion-trigger": true, "section-1033-data-portability-window": "not-applicable-FCRA-data"}},
+      {"category": "credit-bureau-inquiry",            "protection_level": "tokenized",                                "consent_basis": "fcra-permissible-purpose-credit-transaction-initiated","retention_envelope": {"max_retention_window": "P760D", "deletion_trigger": "application-decision-plus-25mo", "right-to-be-forgotten-pathway": "FCRA-dispute-pathway",          "regulator-record-retention-floor": "FCRA Reg V 12 CFR 1022",          "litigation-hold-trumps-deletion-trigger": true, "section-1033-data-portability-window": "not-applicable-FCRA-data"}},
+      {"category": "alternative-data-cashflow",        "protection_level": "tokenized-with-aggregate-cleartext",       "consent_basis": "section-1033-authorized-third-party-access",         "retention_envelope": {"max_retention_window": "P365D", "deletion_trigger": "application-decision-plus-90d", "right-to-be-forgotten-pathway": "https://meridianfinancial.example/.well-known/right-to-be-forgotten/", "regulator-record-retention-floor": "Section 1033 authorization-revocation pathway", "litigation-hold-trumps-deletion-trigger": true, "section-1033-data-portability-window": "P30D"}},
+      {"category": "section-1071-demographic-data",    "protection_level": "tokenized-and-not-as-model-input-by-default","consent_basis": "section-1071-required-collection",                "retention_envelope": {"max_retention_window": "P1095D", "deletion_trigger": "3-year-recordkeeping-floor", "right-to-be-forgotten-pathway": "Section-1071-firewall-pathway", "regulator-record-retention-floor": "12 CFR 1002.107 3-year minimum", "litigation-hold-trumps-deletion-trigger": true, "section-1033-data-portability-window": "not-applicable-section-1071-data"}, "notes": "CFPB Section 1071 firewall: VendorF CreditMind v4.x MUST NOT receive this data. Used only for downstream LAR submission + bias coverage measurement by Meridian's Fair Lending Committee."},
+      {"category": "protected-class-self-id-data",      "protection_level": "tokenized-and-not-as-model-input-by-default","consent_basis": "section-1071-required-collection",                "retention_envelope": {"max_retention_window": "P760D", "deletion_trigger": "25-month-recordkeeping-floor", "right-to-be-forgotten-pathway": "https://meridianfinancial.example/.well-known/right-to-be-forgotten/", "regulator-record-retention-floor": "ECOA 12 CFR 1002.12", "litigation-hold-trumps-deletion-trigger": true, "section-1033-data-portability-window": "not-applicable"}, "notes": "ECOA 12 CFR 1002.5(b) prohibits requesting most protected-class data in consumer credit applications. The limited data collected (e.g. self-ID for OFCCP-equivalent reporting where applicable) is segregated from the credit-decision pipeline."}
+    ],
+    "vendor_due_diligence_artifacts": {
+      "vendor-soc2-type2":                                "https://vendorf.example/attestations/soc2-2026.pdf",
+      "vendor-contract-with-audit-rights":                "https://meridianfinancial.example/contracts/vendorf-master-agreement-2026.pdf",
+      "vendor-mrm-validation-attestation":                "https://vendorf.example/attestations/mrm-validation-2026.pdf (per OCC 2011-12 + FRB SR 11-7 framework)",
+      "vendor-glba-safeguards-attestation":               "https://vendorf.example/attestations/glba-safeguards-2026.pdf",
+      "vendor-data-residency-attestation":                "US-only (no cross-border processing)",
+      "vendor-subprocessor-list-with-notice-window":      "https://vendorf.example/subprocessors/  with 60-day prior-notice clause (extended from 30d standard given OCC supervisory expectations)",
+      "vendor-section-1033-readiness-attestation":         "https://vendorf.example/attestations/section-1033-readiness-2026.pdf (phased per Section 1033 final rule)",
+      "vendor-occ-frb-fdic-supervisory-readiness-attestation": "https://vendorf.example/attestations/supervisory-readiness-2026.pdf (vendor commits to support FDIC examination requests within 5 business days)"
+    }
+  },
+  "conditions": [
+    {"id": "quarterly-bias-coverage-bundle",         "type": "ongoing-governance",        "description": "Meridian Fair Lending Committee reviews quarterly bias-coverage bundle (conforming to financial-applicant-bias-coverage-v0.1)",                                            "owner": "Meridian Fair Lending Committee",                "active_from": "2026-09-01T00:00:00Z", "review_at": "quarterly"},
+    {"id": "annual-mrm-validation-refresh",         "type": "vendor-commitment",          "description": "VendorF delivers annual MRM validation refresh per OCC 2011-12 + FRB SR 11-7",                                                                                          "owner": "VendorF + Meridian Model Risk Officer",          "active_from": "2026-09-01T00:00:00Z", "review_at": "annual"},
+    {"id": "section-1071-firewall-attestation",     "type": "ongoing-governance",        "description": "Annual attestation that Section 1071 demographic data has NOT been provided to VendorF CreditMind v4.x as a model input",                                          "owner": "Meridian Chief Compliance Officer",              "active_from": "2026-09-01T00:00:00Z", "review_at": "annual"},
+    {"id": "subprocessor-change-notification",      "type": "vendor-commitment",          "description": "VendorF must notify Meridian at least 60 days before adding any new subprocessor (extended from 30d standard given OCC expectations)",                            "owner": "VendorF",                                         "active_from": "2026-08-01T00:00:00Z", "review_at": "ongoing"}
+  ],
+  "publishing": {
+    "decision_uri": "https://meridianfinancial.example/.well-known/decisions/MERIDIAN-DEC-2026-FINTECH-0033.json",
+    "audit_stream_event_kind": "financial_data_vault.decision_card_published",
+    "signed_by_key_uri": "https://meridianfinancial.example/.well-known/keys/decision-signer.json#k-2026q3"
+  },
+  "history": [
+    {"state": "draft",                  "at": "2026-07-15T14:00:00Z"},
+    {"state": "compliance-review",      "at": "2026-07-22T16:00:00Z"},
+    {"state": "model-risk-officer-review","at": "2026-07-26T16:00:00Z"},
+    {"state": "fair-lending-committee", "at": "2026-07-29T16:00:00Z"},
+    {"state": "general-counsel-review", "at": "2026-07-30T16:00:00Z"},
+    {"state": "approved-with-conditions","at": "2026-08-01T15:00:00Z"}
+  ]
+}
